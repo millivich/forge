@@ -29,6 +29,8 @@ if "conn" not in st.session_state:
     st.session_state.conn = conn
 if "active_doc_id" not in st.session_state:
     st.session_state.active_doc_id = None
+if "show_preview" not in st.session_state:
+    st.session_state.show_preview = True
 
 st.title("📋 BRS Review Tool")
 st.markdown(
@@ -50,3 +52,11 @@ if st.session_state.active_doc_id:
     doc = store.get_document(st.session_state.conn, st.session_state.active_doc_id)
     if doc:
         st.info(f"Active document: **{doc['title']}** (status: {doc['status']})")
+
+with st.sidebar:
+    st.divider()
+    st.session_state.show_preview = st.toggle(
+        "Show Preview",
+        value=st.session_state.show_preview,
+        help="Show a live preview of the BRS document alongside the editor.",
+    )
