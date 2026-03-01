@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AgentOutput",
+  "description": "Strict output schema for all BRS review agents",
+  "type": "object",
+  "required": ["passed", "score", "issues", "clarifying_questions", "patches", "summary"],
+  "additionalProperties": false,
+  "properties": {
+    "passed": {
+      "type": "boolean",
+      "description": "Whether this agent considers the spec section(s) acceptable"
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Quality score from 0 (completely inadequate) to 1 (fully complete)"
+    },
+    "issues": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "List of identified issues (max 12)",
+      "items": {
+        "type": "object",
+        "required": ["severity", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["blocker", "major", "minor"],
+            "description": "blocker=prevents readiness, major=important gap, minor=nice to fix"
+          },
+          "section_key": {
+            "type": "string",
+            "description": "BRS section this issue relates to"
+          },
+          "message": {
+            "type": "string",
+            "description": "Specific, actionable description of the issue"
+          },
+          "suggested_fix": {
+            "type": "string",
+            "description": "How to resolve this issue"
+          }
+        }
+      }
+    },
+    "clarifying_questions": {
+      "type": "array",
+      "maxItems": 3,
+      "description": "Questions for the user that cannot be resolved without stakeholder input (max 3)",
+      "items": {
+        "type": "object",
+        "required": ["question", "severity"],
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "The specific question to ask"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["blocker", "major", "minor"],
+            "description": "Severity of the gap this question addresses"
+          },
+          "section_key": {
+            "type": "string",
+            "description": "BRS section this question relates to"
+          }
+        }
+      }
+    },
+    "patches": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "Proposed spec patches (max 10); user must accept/reject each",
+      "items": {
+        "type": "object",
+        "required": ["op", "path"],
+        "additionalProperties": false,
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": ["set", "append", "remove", "upsert_list_item"],
+            "description": "Patch operation type"
+          },
+          "path": {
+            "type": "string",
+            "description": "Dot-notation JSON path, e.g. 'problem.statement' or 'functional_requirements'"
+          },
+          "value": {
+            "description": "Value to set/append/upsert (not required for remove)"
+          },
+          "key": {
+            "type": "string",
+            "description": "For upsert_list_item: the field name used to identify existing items (e.g. 'id')"
+          },
+          "selector": {
+            "type": "object",
+            "description": "For remove: key-value pairs to match the item to remove"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "Max 3-line plain-English summary of findings and recommendations"
+    }
+  }
+}

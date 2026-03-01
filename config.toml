@@ -1,0 +1,20 @@
+[review]
+max_questions_per_batch = 3
+max_issues_per_agent = 12
+max_patches_per_agent = 10
+max_review_iterations = 2
+
+[gates]
+min_functional_requirements = 3
+min_success_metrics = 1
+min_ac_per_fr = 1
+
+[ambiguity]
+vague_terms = [
+  "ASAP", "user-friendly", "fast", "scalable", "easy", "simple",
+  "quickly", "seamless", "intuitive", "robust", "flexible", "efficient",
+  "modern", "comprehensive", "real-time", "dynamic", "secure", "reliable"
+]
+
+[export]
+output_dir = "./data/exports"
